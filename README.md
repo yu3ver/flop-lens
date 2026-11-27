@@ -1,2 +1,75 @@
-# flop-lens
-Read-only wallet explorer for FLOP Testnet: finalized balances, activity and watchlists. An independent community MVP built with Next.js and Polkadot API.
+![FLOP Lens cover](assets/flop-lens-cover.png)
+
+# FLOP Lens
+
+**A read-only wallet explorer for FLOP Testnet.**
+
+[Open the live MVP](https://flop-lens.vercel.app) · [About the project](https://flop-lens.vercel.app/about)
+
+FLOP Lens makes public FLOP accounts easier to inspect. Enter an SS58 address to see its finalized balance, account details and indexed transaction history. Organize public addresses into groups and look for funding patterns without connecting a wallet or sharing a seed phrase.
+
+## Why this exists
+
+The project takes inspiration from the clarity of wallet dashboards such as DeBank, but focuses specifically on FLOP. It is an independent community experiment built for fun and to learn what a useful FLOP wallet interface could look like.
+
+This is not an official FLOP Labs product.
+
+## What works today
+
+- **Public wallet lookup** with no wallet connection required.
+- **Finalized on-chain data** for free and reserved balances, nonce, block and genesis.
+- **Indexed activity** from FLOPScan with links to transaction proofs.
+- **Watchlists and groups** stored in Supabase.
+- **Funding signals** based only on loaded transactions, not automatic accusations of common ownership.
+- **Persistent last address** stored locally in the browser for convenient refreshes.
+- **Responsive interface** with reduced-motion support and a custom FLOP favicon.
+
+## Performance and reliability
+
+- HTTP RPC instead of a new WebSocket connection for every lookup.
+- Reused Polkadot API initialization in warm server instances.
+- Short-lived server caching and deduplication of identical requests.
+- Balance and history load separately, so a slow indexer does not block the account balance.
+- Stale responses remain available while fresh data is being fetched.
+
+## Stack
+
+- Next.js
+- React
+- TypeScript
+- Polkadot API
+- Supabase
+- Vercel
+- FLOPScan
+
+## Project status
+
+FLOP Lens is an MVP under active development and currently targets **FLOP Testnet only**. Interfaces, data availability and behavior may change as the network evolves.
+
+The ownership-signature flow is implemented, but still needs end-to-end validation with Polkadot.js, Talisman and SubWallet. Groups are shared watchlists in the current MVP; there are no individual user accounts yet.
+
+## Privacy and safety
+
+- No seed phrases or private keys are requested.
+- Only the last public wallet address is stored in `localStorage`.
+- No transactions are broadcast.
+- Group signals support review and do not prove common ownership.
+
+## Source code
+
+This repository is a public project page for the live application, screenshots and release notes. The application source code is not currently published.
+
+## Official FLOP resources
+
+- [FLOP Network](https://flop.network)
+- [FLOPScan Testnet](https://testnet.flopscan.io)
+- [FLOP Labs on GitHub](https://github.com/flop-labs)
+- [FLOP Network repository](https://github.com/flop-labs/network)
+
+## Author
+
+Built by [yu3ver](https://github.com/yu3ver) as a small experiment for the FLOP community.
+
+## License
+
+All rights reserved. No open-source license is granted at this time.
