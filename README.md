@@ -21,7 +21,10 @@ This is not an official FLOP Labs product.
 - **Indexed activity** from FLOPScan with links to transaction proofs.
 - **Watchlists and groups** stored in Supabase.
 - **Funding signals** based only on loaded transactions, not automatic accusations of common ownership.
-- **Persistent last address** stored locally in the browser for convenient refreshes.
+- **Compute-channel inspection** for escrow, expiry, participants, transcript status and FLOPScan proofs.
+- **Channel deep links and refresh** for saving and revisiting a specific channel.
+- **Read-only miner preflight** with public offers, current quotes, capacity, free slots and a fresh readiness challenge.
+- **Persistent navigation** with the last wallet address and channel ID stored locally in the browser.
 - **Responsive interface** with reduced-motion support and a custom FLOP favicon.
 
 ## Performance and reliability
@@ -51,7 +54,7 @@ The ownership-signature flow is implemented, but still needs end-to-end validati
 ## Privacy and safety
 
 - No seed phrases or private keys are requested.
-- Only the last public wallet address is stored in `localStorage`.
+- Only the last public wallet address and channel ID are stored in `localStorage`.
 - No transactions are broadcast.
 - Group signals support review and do not prove common ownership.
 
