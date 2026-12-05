@@ -19,7 +19,7 @@ This is not an official FLOP Labs product.
 - **Public wallet lookup** with no wallet connection required.
 - **Finalized on-chain data** for free and reserved balances, nonce, block and genesis.
 - **Indexed activity** from FLOPScan with links to transaction proofs.
-- **Watchlists and groups** stored in Supabase.
+- **Browser-specific watchlists and groups** stored in Supabase without user accounts.
 - **Funding signals** based only on loaded transactions, not automatic accusations of common ownership.
 - **Compute-channel inspection** for escrow, expiry, participants, transcript status and FLOPScan proofs.
 - **Channel deep links and refresh** for saving and revisiting a specific channel.
@@ -49,12 +49,12 @@ This is not an official FLOP Labs product.
 
 FLOP Lens is an MVP under active development and currently targets **FLOP Testnet only**. Interfaces, data availability and behavior may change as the network evolves.
 
-The ownership-signature flow is implemented, but still needs end-to-end validation with Polkadot.js, Talisman and SubWallet. Groups are shared watchlists in the current MVP; there are no individual user accounts yet.
+The ownership-signature flow is implemented, but still needs end-to-end validation with Polkadot.js, Talisman and SubWallet. Groups are browser-specific watchlists; there are no individual user accounts yet.
 
 ## Privacy and safety
 
 - No seed phrases or private keys are requested.
-- Only the last public wallet address and channel ID are stored in `localStorage`.
+- Only the last public wallet address, channel ID and a random browser workspace ID are stored in `localStorage`.
 - No transactions are broadcast.
 - Group signals support review and do not prove common ownership.
 
