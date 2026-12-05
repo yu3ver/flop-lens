@@ -27,6 +27,14 @@ This is not an official FLOP Labs product.
 - **Persistent navigation** with the last wallet address and channel ID stored locally in the browser.
 - **Responsive interface** with reduced-motion support and a custom FLOP favicon.
 
+## How to use
+
+- **Inspect a wallet:** open Portfolio, enter a public SS58 address and select View wallet. Balances come from finalized Testnet state; indexed history appears separately.
+- **Inspect a channel:** open Channels, enter a 32-byte channel ID starting with 0x and select View channel. The app saves the last channel and adds a shareable ?channel= link.
+- **Refresh a channel:** select Refresh channel to read its latest finalized escrow, state, expiry and transcript evidence without entering the ID again.
+- **Check session terms:** select Check current terms to read the miner’s public offer, current escrow quote, fee multiplier, capacity, free slots and readiness. This never opens a channel or spends FLOP.
+- **Organize wallets:** create a group under Groups, then use Add wallet. Watchlists are separated by a random browser workspace, with no user account required.
+
 ## Performance and reliability
 
 - HTTP RPC instead of a new WebSocket connection for every lookup.
