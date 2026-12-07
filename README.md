@@ -23,7 +23,7 @@ This is not an official FLOP Labs product.
 - **Funding signals** based only on loaded transactions, not automatic accusations of common ownership.
 - **Compute-channel inspection** for escrow, expiry, participants, transcript status and FLOPScan proofs.
 - **Channel deep links and refresh** for saving and revisiting a specific channel.
-- **Read-only miner preflight** with public offers, current quotes, capacity, free slots and a fresh readiness challenge.
+- **Read-only miner preflight** with public offers, current quotes, runtime-aware fee-limit warnings, capacity, free slots and a fresh readiness challenge.
 - **Persistent navigation** with the last wallet address and channel ID stored locally in the browser.
 - **Responsive interface** with reduced-motion support and a custom FLOP favicon.
 
