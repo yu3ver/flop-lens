@@ -22,8 +22,8 @@ This is not an official FLOP Labs product.
 - **Browser-specific watchlists and groups** stored in Supabase without user accounts.
 - **Funding signals** based only on loaded transactions, not automatic accusations of common ownership.
 - **Compute-channel inspection** for escrow, expiry, participants, transcript status and FLOPScan proofs.
-- **Channel deep links and refresh** for saving and revisiting a specific channel.
-- **Read-only miner preflight** with public offers, current quotes, runtime-aware fee-limit warnings, capacity, free slots and a fresh readiness challenge.
+- **Channel deep links, refresh and recovery status** for saving a channel and checking ack deadlines and refund eligibility.
+- **Read-only miner preflight** with public offers, current quotes, fee-gated terms status, runtime-aware fee-limit warnings, capacity, free slots and a fresh readiness challenge.
 - **Persistent navigation** with the last wallet address and channel ID stored locally in the browser.
 - **Responsive interface** with reduced-motion support and a custom FLOP favicon.
 
@@ -31,8 +31,8 @@ This is not an official FLOP Labs product.
 
 - **Inspect a wallet:** open Portfolio, enter a public SS58 address and select View wallet. Balances come from finalized Testnet state; indexed history appears separately.
 - **Inspect a channel:** open Channels, enter a 32-byte channel ID starting with 0x and select View channel. The app saves the last channel and adds a shareable ?channel= link.
-- **Refresh a channel:** select Refresh channel to read its latest finalized escrow, state, expiry and transcript evidence without entering the ID again.
-- **Check session terms:** select Check current terms to read the miner’s public offer, current escrow quote, fee multiplier, capacity, free slots and readiness. This never opens a channel or spends FLOP.
+- **Refresh a channel:** select Refresh channel to read its latest finalized escrow, state, expiry, transcript evidence, ack deadline and recovery eligibility without entering the ID again.
+- **Check session terms:** select Check current terms to read the miner’s public offer, current escrow quote, fee multiplier, capacity, free slots and readiness. Terms fit only when the fee is within the runtime default limit. This never opens a channel or spends FLOP.
 - **Organize wallets:** create a group under Groups, then use Add wallet. Watchlists are separated by a random browser workspace, with no user account required.
 
 ## Performance and reliability
