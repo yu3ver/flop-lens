@@ -2,11 +2,11 @@
 
 # FLOP Lens
 
-**A read-only wallet explorer for FLOP Testnet.**
+**A FLOP wallet explorer with an optional local Testnet Studio.**
 
 [Open the live MVP](https://flop-lens.vercel.app) · [About the project](https://flop-lens.vercel.app/about)
 
-FLOP Lens makes public FLOP accounts easier to inspect. Enter an SS58 address to see its finalized balance, account details and indexed transaction history. Organize public addresses into groups and look for funding patterns without connecting a wallet or sharing a seed phrase.
+FLOP Lens makes public FLOP accounts and compute channels easier to inspect. Enter an SS58 address to see finalized balances and indexed history, inspect channel evidence, and check miner terms. In an explicitly enabled local mode, the same interface can run signed-offer Testnet sessions and recover eligible escrow while wallet files stay on your computer.
 
 ## Why this exists
 
@@ -24,6 +24,8 @@ This is not an official FLOP Labs product.
 - **Compute-channel inspection** for escrow, expiry, participants, transcript status and FLOPScan proofs.
 - **Channel deep links, refresh and recovery status** for saving a channel and checking ack deadlines and refund eligibility.
 - **Read-only miner preflight** with public offers, current quotes, fee-gated terms status, runtime-aware fee-limit warnings, capacity, free slots and a fresh readiness challenge.
+- **Local Testnet Studio** with chain-verified signed offers, exact escrow selection, explicit paid confirmation and no automatic force-open or retry.
+- **Durable session journals** for prepared channel IDs, verified replies, settlement references and escrow recovery.
 - **Persistent navigation** with the last wallet address and channel ID stored locally in the browser.
 - **Responsive interface** with reduced-motion support and a custom FLOP favicon.
 
@@ -34,6 +36,7 @@ This is not an official FLOP Labs product.
 - **Refresh a channel:** select Refresh channel to read its latest finalized escrow, state, expiry, transcript evidence, ack deadline and recovery eligibility without entering the ID again.
 - **Check session terms:** select Check current terms to read the miner’s public offer, current escrow quote, fee multiplier, capacity, free slots and readiness. Terms fit only when the fee is within the runtime default limit. This never opens a channel or spends FLOP.
 - **Organize wallets:** create a group under Groups, then use Add wallet. Watchlists are separated by a random browser workspace, with no user account required.
+- **Use Testnet Studio locally:** in a local app checkout run `npm run build` and `npm run studio`, open `http://localhost:3000`, then select Studio. Load candidates, verify offers, choose exact escrow and confirm one paid session. The selected offer is pinned by nonce and signature.
 
 ## Performance and reliability
 
@@ -49,21 +52,23 @@ This is not an official FLOP Labs product.
 - React
 - TypeScript
 - Polkadot API
+- FLOP SDK and a local Node.js session runner
 - Supabase
 - Vercel
 - FLOPScan
 
 ## Project status
 
-FLOP Lens is an MVP under active development and currently targets **FLOP Testnet only**. Interfaces, data availability and behavior may change as the network evolves.
+FLOP Lens is an MVP under active development and currently targets **FLOP Testnet only**. The hosted app is read-only. Paid operations are available only in the explicitly enabled loopback Studio and require user confirmation. Interfaces, data availability and behavior may change as the network evolves.
 
 The ownership-signature flow is implemented, but still needs end-to-end validation with Polkadot.js, Talisman and SubWallet. Groups are browser-specific watchlists; there are no individual user accounts yet.
 
 ## Privacy and safety
 
-- No seed phrases or private keys are requested.
+- The hosted app requests no seed phrases or private keys and broadcasts no transactions.
+- Local Studio reads the configured wallet only on the user's computer; secrets are never returned to the browser or written to journals.
 - Only the last public wallet address, channel ID and a random browser workspace ID are stored in `localStorage`.
-- No transactions are broadcast.
+- Local paid actions require explicit confirmation and use exact signed offers without automatic retries.
 - Group signals support review and do not prove common ownership.
 
 ## Source code
